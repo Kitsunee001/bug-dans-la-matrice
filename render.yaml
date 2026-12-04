@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bug-dans-la-matrice
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

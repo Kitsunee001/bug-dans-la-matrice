@@ -1,0 +1,92 @@
+body{background:#000;color:#dde}
+header{background:#333}
+.nav a.active{color:#f44}
+section{background:#333;border:1px dashed #f44}
+.webcam-preview{transform:rotate(.7deg)}
+.wave{position:relative;height:100px;overflow:hidden;border-radius:10px;background:#024}
+.wave-foreground,.wave-background{position:absolute;left:0;width:200%;height:100%;background:radial-gradient(circle at 50% 100%,#3c9 55%,transparent 57%) 0 0/80px 100% repeat-x;animation:against 4s linear infinite}
+.wave-background{opacity:.4;left:-40px;animation-duration:7s}
+@keyframes against{to{transform:translateX(-320px)}}
+.webcam-image,.shore{position:relative}
+.webcam-image img,.shore .beach-img{display:block;width:100%}
+.webcam-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#000a;font-size:1.4rem;opacity:0;transition:opacity 1s}
+.webcam-image:hover .webcam-overlay,.webcam-image:active .webcam-overlay{opacity:1}
+.shore .hidden-shell{position:absolute;left:70%;top:65%;width:12%;opacity:.45;border-radius:50%;cursor:pointer}
+.hidden-shell:hover,.hidden-shell:focus-visible{opacity:1!important;filter:drop-shadow(0 0 12px #ff8)}
+.quality-bar{height:24px;background:#777;border-radius:12px;overflow:hidden}
+.quality-fill{width:0;height:100%;background:#3c3;transition:width 1.2s}
+.quality-bar:hover .quality-fill{width:100%}
+.statistics ul{list-style:none;padding:0}
+.warning{color:#fc4;font-family:monospace}
+.frozen *{animation-play-state:paused!important}
+.glitching main{animation:glitch .15s steps(2) infinite}
+@keyframes glitch{from{transform:translateX(6px);filter:hue-rotate(90deg)}to{transform:translateX(-6px);filter:invert(1)}}
+.upside header,.upside section{transform:rotate(180deg)}
+.escape-screen{position:fixed;inset:0;z-index:9;background:#000f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:16px;text-align:center;font:1.4rem monospace}
+.escape-button{background:#6fc;color:#000;padding:12px 24px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== EXTRA BUGS: delete any block you don't want ===== */
+/* Crooked and overlapping layout */
+.surf-conditions{transform:rotate(-1.2deg)}
+.statistics{transform:skewX(2deg)}
+.water-quality h2{letter-spacing:-3px}
+.warnings .warning:nth-child(2){transform:translateX(14px) rotate(-3deg)}
+.warnings .warning:nth-child(3){text-decoration:line-through}
+/* Split-colour heading */
+.hero h1{text-shadow:3px 0 #f0f,-3px 0 #0ff;animation:jitter 3s steps(2) infinite}
+@keyframes jitter{0%,90%,100%{transform:none}93%{transform:translate(6px,-3px) skewX(20deg)}96%{transform:translate(-5px,2px)}}
+/* Scanlines (clicks pass through) */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(#0000 0 3px,#fff1 3px 4px)}
+/* Popups */
+.popups{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;flex-direction:column;gap:8px;max-width:min(280px,80vw)}
+.popup{background:#ccc;color:#000;border:3px outset #fff;padding:8px;font:14px monospace;text-align:left}
+.fix-button{background:#ff6b57;color:#fff;transition:transform .2s}
+.leak img{display:block;min-height:40px;border:2px solid #ff6b57;width:100%}
+
+/* ===== COLOURS: --skin is the colour the lizard takes on each block ===== */
+body{background:#07111f;color:#e8f4ff;overflow-x:hidden}
+header{background:#0f2747}
+.nav a.active{color:#ff6b57}
+main>section{background:#1a2c4a;border-color:#ff6b57;--skin:#8fb8ff}
+main>.hero{background:#3a1838;--skin:#ff7ad9}
+main>.loader{background:#0b3346;--skin:#42e0ff}
+main>.leak{background:#47240c;--skin:#ffab45}
+main>.surf-conditions{background:#0b3d30;--skin:#3dffb8}
+main>.webcam-preview{background:#1d2266;--skin:#7c8cff}
+main>.water-quality{background:#36400c;--skin:#dcff45}
+main>.statistics{background:#4a1018;--skin:#ff6170}
+main>.warnings{background:#4a3405;--skin:#ffe14d}
+main>.beach-photo{background:#0b4144;--skin:#52fff1}
+
+/* ===== TWIN TIDE: shell glows once index.html is open twice ===== */
+.shore .hidden-shell.twin{opacity:.8;filter:drop-shadow(0 0 10px #52fff1);animation:twin 1.6s ease-in-out infinite alternate}
+@keyframes twin{to{filter:drop-shadow(0 0 22px #52fff1)}}
+
+/* ===== LIZARD ===== */
+.lizard{position:fixed;left:0;top:0;z-index:7;pointer-events:none;--lizard:#7dff6a}
+.lizard svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 2px #fff)}
+.lizard .skin{fill:var(--lizard);transition:fill .3s}
+.lizard .legs{fill:none;stroke:var(--lizard);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s;transform-origin:100px 100px;animation:walk .35s ease-in-out infinite alternate}
+.lizard .legs-b{animation-direction:alternate-reverse}
+@keyframes walk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+main>section.carried{position:relative;z-index:4;box-shadow:0 10px 30px #000a}
+main>section.returning{position:relative;z-index:3;transition:translate 1.2s ease}
+
+
+
+.secret-shell {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 35px;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0.15;
+    transition: 0.3s;
+}
+
+.secret-shell:hover {
+    opacity: 1;
+    transform: scale(1.3);
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+ <meta charset='utf-8'>
+ <meta name='viewport' content='width=device-width, initial-scale=1'>
+ <title>The Broken Tide</title>
+ <link rel='stylesheet' href='css/style.css'>
+ <link rel='stylesheet' href='css/broken.css'>
+ <script src='js/main.js' defer></script>
+</head>
+<body>
+ <!-- Top navigation -->
+ <header>
+ <nav class='nav'>
+ <ul>
+ <li><a href='index.html' class='active'>HOME</a></li>
+ <li><a href='#'>SURF F0RECA$T</a></li>
+ <li><a href='#'>BEAHCES</a></li>
+ <li><a href='#'>SESSION LOG</a></li>
+ <li><a href='#'>undefined</a></li>
+ </ul>
+ </nav>
+ </header>
+
+ <main>
+ <!-- Hero section -->
+ <section class='hero'>
+ <h1>Surf Forecast</h1>
+ <p>Unreliable predictions, guaranteed confusion.</p>
+ </section>
+
+ <!-- BUG: fake loader stuck over 100% -->
+ <section class='loader'>
+ <p>Loading ocean... <span class='percent'>97</span>%</p>
+ <progress max='100' value='97'></progress>
+ </section>
+
+ <!-- BUG: broken image and leaked template values -->
+ <section class='leak'>
+ <h2>{{beach_name}}</h2>
+ <img src='assets/images/missing-wave.png' alt='[object Object]'>
+ <p>NaN ft waves, updated -3 minutes from now</p>
+ <button class='fix-button'>FIX SITE</button>
+ </section>
+
+ <!-- Surf conditions -->
+ <section class='surf-conditions'>
+ <h2>Surf Conditions</h2>
+ <ul>
+ <li>Wave Height: <span class='wave-height'>3.5 ft</span></li>
+ <li>Wind Speed: <span class='wind-speed'>10 mph</span></li>
+ <li>Water Temp: <span class='water-temp'>58 F</span></li>
+ <li>Tide: <span class='tide'>Low</span></li>
+ <li>Weather: <span class='weather'>Sunny</span></li>
+ <li>Surf Quality: <span class='surf-quality'>Poor</span></li>
+ </ul>
+ <div class='wave'>
+ <div class='wave-foreground'></div>
+ <div class='wave-background'></div>
+ </div>
+ </section>
+
+ <!-- Webcam preview -->
+ <section class='webcam-preview'>
+ <h2>Webcam Preview</h2>
+ <div class='webcam-image'>
+ <img src='assets/images/webcam-preview.jpg' alt='Surfing Storm'>
+ <div class='webcam-overlay'>
+ <p class='whisper'>…something’s watching…</p>
+ </div>
+ </div>
+ </section>
+
+ <!-- Water quality -->
+ <section class='water-quality'>
+ <h2>Water Quality Indicator</h2>
+ <div class='quality-bar'>
+ <div class='quality-fill'></div>
+ </div>
+ <p class='quality-status'>Status: <span>Unknown</span></p>
+ </section>
+
+ <!-- Statistics -->
+ <section class='statistics'>
+ <h2>Statistics</h2>
+ <ul>
+ <li>Pollution Reports: <button class='pollution-counter'>0</button></li>
+ <li>Surf Sessions Logged: <span class='session-counter'>12,345</span></li>
+ <li>Negative Wave Height: <span class='negative-wave'>-1.2 ft</span></li>
+ <li>Graph: <canvas id='pollution-graph' width='300' height='150'></canvas>
+ </li>
+ </ul>
+ </section>
+
+ <!-- Warnings -->
+ <section class='warnings'>
+ <p class='warning'>Everything is fine. Stop asking.</p>
+ <p class='warning'>Water quality: 100% SAFE.</p>
+ <p class='warning'>Last water analysis: NEVER.</p>
+ <p class='warning'>Error 404: Ocean not found.</p>
+ <p class='warning'>Your health is not our priority.</p>
+ </section>
+
+ <!-- Beach photo with hidden seashell -->
+ <section class='beach-photo'>
+ <h2>Featured Beach</h2>
+ <div class='shore'>
+ <img src='assets/images/beach-photo.jpg' alt='Beach' class='beach-img'>
+ <img src='assets/images/seashell-hidden.png' alt='Hidden Shell' class='hidden-shell' tabindex='0' role='button'>
+ </div>
+ </section>
+
+ <!-- Shark wearing Harry-Potter hat (Easter egg) -->
+ <section class='shark-hat-section' hidden>
+ <img src='assets/images/shark-hat.png' alt='Shark with Wizard Hat' class='shark-hat'>
+ <p class='shark-caption'>A shark who thinks he’s in a wizarding world.</p>
+ </section>
+
+ <!-- Magic Queue (Easter egg) -->
+ <section class='magic-queue-section' hidden>
+ <img src='assets/images/magic-queue.png' alt='Magic Queue' class='magic-queue'>
+ <p class='queue-caption'>You’ve entered the Queue of the Unknown.</p>
+ </section>
+
+ <!-- Lock-TF-in (Easter egg) -->
+ <section class='lock-tf-in-section' hidden>
+ <img src='assets/images/lock-tf-in.png' alt='Lock TF In' class='lock-tf-in'>
+ <p class='lock-caption'>The site is locked. Press to unlock the truth.</p>
+ </section>
+ <div class='escape-screen' role='dialog' aria-modal='true' hidden>
+ <p class='escape-text'></p>
+ <a class='escape-button' href='clean.html' hidden>ESCAPE THE TIDE</a>
+ </div>
+ <div class='popups' aria-live='polite'></div>
+ </main>
+
+ <footer>
+ <p>&copy; 2026 Broken Tide. All rights reserved.</p>
+ </footer>
+</body>
+</html>

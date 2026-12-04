@@ -1,0 +1,57 @@
+/* Colours: change these to restyle the page */
+:root{--sea:#075a78;--deep:#08283a;--foam:#f0f8fa;--card:#fff;--line:#d3e6ec}
+body{background:var(--foam);color:var(--deep);font-family:system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;background:var(--deep);color:#fff}
+.logo{font-size:1.2rem}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;scroll-margin-top:110px}
+.wide,.hero{grid-column:1/-1}
+.hero{background:linear-gradient(160deg,var(--deep),var(--sea) 60%,#17a2a8);color:#fff;padding:56px 24px;border:0}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;max-width:18ch;margin:0 auto}
+h2{margin-top:0}
+h2 small{font-size:.75rem;font-weight:400;color:#567}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+article{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--foam)}
+article h3{margin:0}
+.big{font-size:2.4rem;font-weight:700;color:var(--sea);margin:4px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.85rem;font-weight:600}
+.good{background:#d3f3dc;color:#14572a}.caution{background:#ffefc2;color:#6b4a00}.unsafe{background:#ffdada;color:#8a1717}
+form,label{display:flex;flex-direction:column;gap:4px}
+form{gap:14px}
+input,select,textarea{width:100%;border:1px solid #9bbdc9;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row label{flex:1;min-width:0}
+.cta{background:var(--sea);color:#fff;border:0;font-weight:600;padding:12px 20px}
+.hero .cta{background:#fff;color:var(--deep)}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.log{list-style:none;padding:0}
+.log:empty::before{content:attr(data-empty);color:#567}
+.log li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+
+/* ===== THE CRACK: broken glass and the black hole, drawn by js/clean.js ===== */
+.glass{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
+.glass path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.glass .shade path{stroke:rgba(6,26,38,.5)}
+.glass .glint path{stroke:rgba(255,255,255,.92)}
+.glass .shard{stroke:rgba(255,255,255,.4);stroke-width:.6}
+.glass .light{fill:rgba(255,255,255,.18)}
+.glass .dark{fill:rgba(8,40,58,.08)}
+.impact-flash{position:fixed;z-index:16;width:240px;height:240px;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,rgba(214,240,255,.6) 28%,transparent 70%)}
+
+/* The black hole: change --size to make it bigger or smaller */
+.black-hole{--size:clamp(52px,5.4vw,66px);position:fixed;z-index:20;width:var(--size);height:var(--size);translate:-50% -50%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s cubic-bezier(.2,.8,.3,1)}
+.black-hole:hover,.black-hole:focus-visible{scale:1.12}
+.black-hole:focus-visible{outline:2px solid #f0a500;outline-offset:12px}
+.black-hole>span{position:absolute;border-radius:50%;pointer-events:none}
+.black-hole .lens{inset:-60%;-webkit-backdrop-filter:blur(1.4px) saturate(1.35);backdrop-filter:blur(1.4px) saturate(1.35);-webkit-mask:radial-gradient(closest-side,transparent 40%,#000 58%,transparent 100%);mask:radial-gradient(closest-side,transparent 40%,#000 58%,transparent 100%)}
+.black-hole .disk{inset:-46%;transform:rotate(-18deg) scaleY(.3)}
+.black-hole .disk::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff0d9,#ff9d4d 12%,rgba(255,120,40,0) 30%,#ffe6c4 46%,#ffb062 60%,rgba(255,140,60,0) 80%,#fff0d9);-webkit-mask:radial-gradient(closest-side,transparent 50%,#000 58%,#000 76%,transparent 100%);mask:radial-gradient(closest-side,transparent 50%,#000 58%,#000 76%,transparent 100%);filter:blur(.8px);animation:accrete 2.6s linear infinite}
+.black-hole .front{clip-path:inset(50% 0 0 0)}
+.black-hole .core{inset:17%;background:#000;box-shadow:0 0 0 1.5px rgba(255,238,216,.95),0 0 7px 2px rgba(255,196,128,.85),0 0 20px 6px rgba(255,138,56,.4),0 0 44px 16px rgba(8,40,58,.3);transition:box-shadow .35s}
+.black-hole:hover .core,.black-hole:focus-visible .core{box-shadow:0 0 0 2px #fff4e6,0 0 10px 3px rgba(255,206,140,.95),0 0 28px 9px rgba(255,138,56,.55),0 0 56px 20px rgba(8,40,58,.35)}
+.black-hole .hint{top:calc(100% + 22px);left:50%;translate:-50% 0;padding:5px 12px;border-radius:999px;background:rgba(8,40,58,.9);color:#fff;font-size:.8rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .25s}
+.black-hole:hover .hint,.black-hole:focus-visible .hint{opacity:1}
+.black-hole.feeding .disk::before{animation-duration:.5s}
+.black-hole.feeding .hint{opacity:0}
+.event-horizon{position:fixed;z-index:30;translate:-50% -50%;border-radius:50%;background:#000;pointer-events:none}
+@keyframes accrete{to{transform:rotate(1turn)}}

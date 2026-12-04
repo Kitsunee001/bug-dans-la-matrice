@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Calm Tide</title>
+  <meta name="description" content="Surf conditions, water quality and a session log that takes seconds. The Calm Tide helps surfers protect the water they love.">
+  <meta name="theme-color" content="#0a2433">
+  <script>
+    // Coming through the black hole: start in the dark, then open on the dawn
+    try {
+      if (sessionStorage.getItem('calm-tide-arrival')) {
+        sessionStorage.removeItem('calm-tide-arrival');
+        document.documentElement.classList.add('arrived');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/final.css">
+</head>
+<body>
+  <div class="veil" aria-hidden="true"></div>
+  <a class="skip" href="#water">Skip to today's water</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="final.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14" r="6.5"/><path d="M3 20.5h26"/><path d="M10 25.5h12"/></svg>
+        The Calm Tide
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#water">Today's water</a></li>
+          <li><a href="#session">How it works</a></li>
+          <li><a href="#why">Why it matters</a></li>
+        </ul>
+      </nav>
+      <a class="button small" href="clean.html#community">Open dashboard</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="sky">
+        <div class="wrap intro">
+          <h1 id="hero-title">Calm water,<br> clearly measured.</h1>
+          <p>Check the swell, log your session in seconds and see what is really in the water before you paddle out.</p>
+          <div class="actions">
+            <a class="button" href="clean.html#sessions">Log a session</a>
+            <a class="link" href="#water">See today's water</a>
+          </div>
+        </div>
+        <div class="sun" aria-hidden="true"></div>
+      </div>
+      <div class="sea" aria-hidden="true">
+        <svg class="swell" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 0.7H100"/><path d="M0 2.8H100"/><path d="M0 6.3H100"/><path d="M0 11.1H100"/>
+          <path d="M0 17.4H100"/><path d="M0 25H100"/><path d="M0 34H100"/><path d="M0 44.4H100"/>
+          <path d="M0 56.3H100"/><path d="M0 69.4H100"/><path d="M0 84H100"/>
+        </svg>
+        <div class="glitter"></div>
+      </div>
+    </section>
+
+    <section class="water" id="water" aria-labelledby="water-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="water-title">Today's water</h2>
+          <p>Three beaches in one tide table. Sample data for the demo.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="water-title">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Measure</span></th>
+                <th scope="col">Beach A</th>
+                <th scope="col">Beach B</th>
+                <th scope="col">Beach C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="4">Surf</th></tr>
+              <tr><th scope="row">Waves</th><td class="lead">4.0 ft</td><td class="lead">2.5 ft</td><td class="lead">6.5 ft</td></tr>
+              <tr><th scope="row">Period</th><td>8 s</td><td>11 s</td><td>7 s</td></tr>
+              <tr><th scope="row">Wind</th><td>15 mph SW</td><td>6 mph E</td><td>24 mph NW</td></tr>
+              <tr><th scope="row">Tide</th><td>High</td><td>Mid</td><td>Low</td></tr>
+              <tr><th scope="row">Water</th><td>59 °F</td><td>61 °F</td><td>55 °F</td></tr>
+              <tr><th scope="row">Sky</th><td>Cloudy</td><td>Sunny</td><td>Rain</td></tr>
+              <tr><th scope="row">Conditions</th><td><span class="status good">Excellent</span></td><td><span class="status good">Good</span></td><td><span class="status unsafe">Experts only</span></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="4">Water health</th></tr>
+              <tr><th scope="row">Water quality</th><td><span class="status good">Good</span></td><td><span class="status good">Good</span></td><td><span class="status caution">Caution</span></td></tr>
+              <tr><th scope="row">Bacteria</th><td><span class="status caution">Caution</span></td><td><span class="status good">Good</span></td><td><span class="status caution">Caution</span></td></tr>
+              <tr><th scope="row">Chemicals</th><td><span class="status unsafe">Unsafe</span></td><td><span class="status good">Good</span></td><td><span class="status good">Good</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="session" id="session" aria-labelledby="session-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="session-title">How a session works</h2>
+          <p>Three moments, less than a minute of your time.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Before you go</h3>
+            <p>Compare swell, wind, tide and water quality for every beach in one place.</p>
+          </li>
+          <li>
+            <h3>In the water</h3>
+            <p>Tap start when you paddle out and stop when you are back on the sand.</p>
+          </li>
+          <li>
+            <h3>After the session</h3>
+            <p>Note the crowd, any pollution and how the water felt. It takes under a minute.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title" class="statement">What nobody measures in winter, nobody can fix.</h2>
+        <div class="why-body">
+          <p>About a third of surfers report ear, stomach or skin problems after a session. In Europe, water testing is only required during the bathing season, so the cold months stay blank.</p>
+          <p>Every session you log fills in one of those blanks.</p>
+          <p class="source">Source: Surfrider Foundation, Nuit de l'Info 2026 subject.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="go" aria-labelledby="go-title">
+      <div class="wrap">
+        <h2 id="go-title">The tide is calm. Go surf.</h2>
+        <p>Your sessions and reports stay in this browser. Nothing is sent anywhere.</p>
+        <div class="actions">
+          <a class="button" href="clean.html#sessions">Log a session</a>
+          <a class="link" href="clean.html#pollution">Report pollution</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© 2026 The Calm Tide. Made for the Nuit de l'Info 2026, subject proposed by Surfrider Foundation.</p>
+      <ul>
+        <li><a href="clean.html">Dashboard</a></li>
+        <li><a href="index.html">Back to the broken tide</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
