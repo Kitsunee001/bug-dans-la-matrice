@@ -1,5 +1,7 @@
 # Bug dans la matrice — The Broken Tide
 
+🌐 **En ligne :** <https://bug-dans-la-matrice.onrender.com>
+
 Un faux site de plage et de surf volontairement « cassé », truffé de bugs et d'easter eggs. En les découvrant, tu passes de la page détraquée à une page réparée, puis à une fin cachée.
 
 ## Comment y jouer
